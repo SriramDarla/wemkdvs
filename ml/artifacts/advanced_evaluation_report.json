@@ -1,0 +1,107 @@
+{
+  "model_version": "advanced-v0.2.0",
+  "evaluated_at_utc": "2026-12-06T06:17:56.858940+00:00",
+  "severity_estimation": {
+    "target": "total_leak_m3h",
+    "ridge": {
+      "test_mae_m3h": 20.757,
+      "test_rmse_m3h": 29.113,
+      "test_r2": 0.1646,
+      "uncertainty_90pct_halfwidth_m3h": 9.937
+    },
+    "hist_gradient_boosting": {
+      "test_mae_m3h": 37.956,
+      "test_rmse_m3h": 45.071,
+      "test_r2": -1.0022
+    },
+    "selected_model": "ridge",
+    "rationale": "Ridge extrapolates linearly beyond the 2018 training range (80.04 m3/h) onto 2019 peaks (141.38 m3/h)."
+  },
+  "hydraulic_forecasting": {
+    "pressure_mean": {
+      "15min": {
+        "horizon_steps_5min": 3,
+        "test_mae": 0.092,
+        "test_rmse": 0.126,
+        "test_r2": 0.9584,
+        "uncertainty_90pct_halfwidth": 0.169
+      },
+      "1hour": {
+        "horizon_steps_5min": 12,
+        "test_mae": 0.159,
+        "test_rmse": 0.22,
+        "test_r2": 0.8742,
+        "uncertainty_90pct_halfwidth": 0.249
+      },
+      "6hour": {
+        "horizon_steps_5min": 72,
+        "test_mae": 0.46,
+        "test_rmse": 0.588,
+        "test_r2": 0.0976,
+        "uncertainty_90pct_halfwidth": 0.45
+      }
+    },
+    "total_inflow": {
+      "15min": {
+        "horizon_steps_5min": 3,
+        "test_mae": 6.489,
+        "test_rmse": 9.878,
+        "test_r2": 0.9541,
+        "uncertainty_90pct_halfwidth": 11.314
+      },
+      "1hour": {
+        "horizon_steps_5min": 12,
+        "test_mae": 15.606,
+        "test_rmse": 20.474,
+        "test_r2": 0.803,
+        "uncertainty_90pct_halfwidth": 29.738
+      },
+      "6hour": {
+        "horizon_steps_5min": 72,
+        "test_mae": 36.795,
+        "test_rmse": 45.913,
+        "test_r2": 0.0072,
+        "uncertainty_90pct_halfwidth": 43.309
+      }
+    }
+  },
+  "leak_localization": {
+    "provenance": "simulated",
+    "evaluated_scenarios": [
+      {
+        "scenario_id": "sim_leak_p257_small",
+        "true_pipe": "p257",
+        "max_pressure_drop_m": 0.019,
+        "true_pipe_rank_in_top15": null,
+        "top_3_candidates": [
+          "p351",
+          "p350",
+          "p352"
+        ]
+      },
+      {
+        "scenario_id": "sim_leak_p461_medium",
+        "true_pipe": "p461",
+        "max_pressure_drop_m": 0.019,
+        "true_pipe_rank_in_top15": null,
+        "top_3_candidates": [
+          "p351",
+          "p350",
+          "p352"
+        ]
+      },
+      {
+        "scenario_id": "sim_leak_p158_large",
+        "true_pipe": "p158",
+        "max_pressure_drop_m": 0.019,
+        "true_pipe_rank_in_top15": null,
+        "top_3_candidates": [
+          "p351",
+          "p350",
+          "p352"
+        ]
+      }
+    ],
+    "limitation": "Sparse pressure sensors (33 of 782 junctions) yield regional pipe rankings rather than exact single-pipe isolation."
+  }
+}

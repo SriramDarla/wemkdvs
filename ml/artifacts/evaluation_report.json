@@ -1,0 +1,33 @@
+{
+  "model_version": "baseline-v0.1.0",
+  "provenance": "benchmark",
+  "trained_at_utc": "2026-12-06T06:19:40.996253+00:00",
+  "train_split": "train_2018",
+  "test_split": "test_2019",
+  "feature_count": 46,
+  "anomaly_detection": {
+    "train_clean_rows": 2310,
+    "train_anomaly_rate": 0.4121860730593607,
+    "test_anomaly_rate": 0.659408295281583,
+    "spearman_corr_with_leak_m3h_train": 0.3789407211986326,
+    "spearman_corr_with_leak_m3h_test": 0.4892316668904023
+  },
+  "high_leak_classification": {
+    "threshold_m3h": 30.0,
+    "train_positive_rate": 0.3268455098934551,
+    "test_positive_rate": 0.8667522831050228,
+    "test_accuracy": 0.737937595129376,
+    "test_precision": 0.9991832760055914,
+    "test_recall": 0.6982208905425131,
+    "test_f1": 0.8220206483958084,
+    "test_roc_auc": 0.9515576831389225
+  },
+  "leak_magnitude_regression": {
+    "train_max_m3h": 80.04,
+    "test_max_m3h": 141.38000000000002,
+    "test_mae_m3h": 37.95646918426517,
+    "test_rmse_m3h": 45.070986449143085,
+    "test_r2": -1.0022465920506676,
+    "limitation": "Tree-based regressors cannot extrapolate above the 2018 training max (80.04 m3/h) onto 2019 peaks (141.38 m3/h)."
+  }
+}
